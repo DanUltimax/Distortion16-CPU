@@ -5,7 +5,7 @@ parameter WIDTH = 4 //seven seg display that counts from 0x0 to 0xF (4 bit word)
 )(
 	input wire [WIDTH-1:0]	hex,
 	input wire					neg,
-	ouptut reg [6:0]			seg,
+	output reg [6:0]			seg,
 	output reg [6:0]			sign
 
 );
@@ -18,6 +18,8 @@ parameter WIDTH = 4 //seven seg display that counts from 0x0 to 0xF (4 bit word)
 always @(*) begin
 	if (neg)
 		sign = 7'b0111111; //negative sign
+	else
+		sign = 7'b1111111; // blank
 end
 	
 always @(*) begin		
