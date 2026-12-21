@@ -1,0 +1,17 @@
+# Quartus-generated build databases and reports
+/elements/db/
+/elements/incremental_db/
+/elements/output_files/
+
+# Generated simulator files (keep handwritten testbenches elsewhere)
+/elements/simulation/modelsim/
+/elements/simulation/qsim/
+/elements/simulation/questa/
+*.wlf
+
+# Local workspace and editor backups
+*.qws
+*.bak
+*.flock
+
+# Keep HDL sources, .qpf/.qsf project settings and .vwf waveforms tracked.
