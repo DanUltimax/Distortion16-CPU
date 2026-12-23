@@ -35,6 +35,7 @@ always @(*) begin
       4'h7:    seg = 7'b1111000;
       4'h8:    seg = 7'b0000000;
       4'h9:    seg = 7'b0011000;
+      4'hE:    seg = 7'b0000110; // E
       default: seg = 7'b1111111; // blank / off
     endcase
 end
