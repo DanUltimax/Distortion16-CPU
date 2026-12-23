@@ -1,13 +1,13 @@
 /*<simulation_settings>
-<ftestbench_cmd>quartus_eda --gen_testbench --tool=modelsim_oem --format=verilog --write_settings_files=off elements -c elements --vector_source="C:/Users/danjh/AppData/Local/quartus/Distortion-16/elements/Waveform.vwf" --testbench_file="C:/Users/danjh/AppData/Local/quartus/Distortion-16/elements/simulation/qsim/Waveform.vwf.vt"</ftestbench_cmd>
-<ttestbench_cmd>quartus_eda --gen_testbench --tool=modelsim_oem --format=verilog --write_settings_files=off elements -c elements --vector_source="C:/Users/danjh/AppData/Local/quartus/Distortion-16/elements/Waveform.vwf" --testbench_file="C:/Users/danjh/AppData/Local/quartus/Distortion-16/elements/simulation/qsim/Waveform.vwf.vt"</ttestbench_cmd>
-<fnetlist_cmd>quartus_eda --write_settings_files=off --simulation --functional=on --flatten_buses=off --tool=modelsim_oem --format=verilog --output_directory="C:/Users/danjh/AppData/Local/quartus/Distortion-16/elements/simulation/qsim/" elements -c elements</fnetlist_cmd>
-<tnetlist_cmd>quartus_eda --write_settings_files=off --simulation --functional=off --flatten_buses=off --timescale=1ps --tool=modelsim_oem --format=verilog --output_directory="C:/Users/danjh/AppData/Local/quartus/Distortion-16/elements/simulation/qsim/" elements -c elements</tnetlist_cmd>
+<ftestbench_cmd>quartus_eda --gen_testbench --tool=modelsim_oem --format=verilog --write_settings_files=off elements -c elements --vector_source="F:/Github/Distortion16-CPU/elements/Waveform.vwf" --testbench_file="F:/Github/Distortion16-CPU/elements/simulation/qsim/Waveform.vwf.vt"</ftestbench_cmd>
+<ttestbench_cmd>quartus_eda --gen_testbench --tool=modelsim_oem --format=verilog --write_settings_files=off elements -c elements --vector_source="F:/Github/Distortion16-CPU/elements/Waveform.vwf" --testbench_file="F:/Github/Distortion16-CPU/elements/simulation/qsim/Waveform.vwf.vt"</ttestbench_cmd>
+<fnetlist_cmd>quartus_eda --write_settings_files=off --simulation --functional=on --flatten_buses=off --tool=modelsim_oem --format=verilog --output_directory="F:/Github/Distortion16-CPU/elements/simulation/qsim/" elements -c elements</fnetlist_cmd>
+<tnetlist_cmd>quartus_eda --write_settings_files=off --simulation --functional=off --flatten_buses=off --timescale=1ps --tool=modelsim_oem --format=verilog --output_directory="F:/Github/Distortion16-CPU/elements/simulation/qsim/" elements -c elements</tnetlist_cmd>
 <modelsim_script>onerror {exit -code 1}
 vlib work
 vlog -work work elements.vo
 vlog -work work Waveform.vwf.vt
-vsim -novopt -c -t 1ps -L cyclone10lp_ver -L altera_ver -L altera_mf_ver -L 220model_ver -L sgate_ver -L altera_lnsim_ver work.sevenseghex_vlg_vec_tst
+vsim -voptargs=+acc -c -t 1ps -L cyclone10lp_ver -L altera_ver -L altera_mf_ver -L 220model_ver -L sgate_ver -L altera_lnsim_ver work.sevenseghex_vlg_vec_tst
 vcd file -direction elements.msim.vcd
 vcd add -internal sevenseghex_vlg_vec_tst/*
 vcd add -internal sevenseghex_vlg_vec_tst/i1/*
@@ -20,12 +20,13 @@ proc simTimestamp {} {
 after 2500 simTimestamp
 run -all
 quit -f
+
 </modelsim_script>
 <modelsim_script_timing>onerror {exit -code 1}
 vlib work
 vlog -work work elements.vo
 vlog -work work Waveform.vwf.vt
-vsim -novopt -c -t 1ps -L cyclone10lp_ver -L altera_ver -L altera_mf_ver -L 220model_ver -L sgate_ver -L altera_lnsim_ver work.sevenseghex_vlg_vec_tst
+vsim -voptargs=+acc -c -t 1ps -L cyclone10lp_ver -L altera_ver -L altera_mf_ver -L 220model_ver -L sgate_ver -L altera_lnsim_ver work.sevenseghex_vlg_vec_tst
 vcd file -direction elements.msim.vcd
 vcd add -internal sevenseghex_vlg_vec_tst/*
 vcd add -internal sevenseghex_vlg_vec_tst/i1/*
@@ -38,6 +39,7 @@ proc simTimestamp {} {
 after 2500 simTimestamp
 run -all
 quit -f
+
 </modelsim_script_timing>
 <hdl_lang>verilog</hdl_lang>
 </simulation_settings>*/
@@ -69,7 +71,7 @@ HEADER
 	VERSION = 1;
 	TIME_UNIT = ns;
 	DATA_OFFSET = 0.0;
-	DATA_DURATION = 1000.0;
+	DATA_DURATION = 1600.0;
 	SIMULATION_TIME = 0.0;
 	GRID_PHASE = 0.0;
 	GRID_PERIOD = 10.0;
@@ -301,7 +303,12 @@ TRANSITION_LIST("hex[3]")
 	NODE
 	{
 		REPEAT = 1;
-		LEVEL 0 FOR 1000.0;
+		NODE
+		{
+			REPEAT = 1;
+			LEVEL 0 FOR 800.0;
+			LEVEL 1 FOR 800.0;
+		}
 	}
 }
 
@@ -310,7 +317,12 @@ TRANSITION_LIST("hex[2]")
 	NODE
 	{
 		REPEAT = 1;
-		LEVEL 0 FOR 1000.0;
+		NODE
+		{
+			REPEAT = 2;
+			LEVEL 0 FOR 400.0;
+			LEVEL 1 FOR 400.0;
+		}
 	}
 }
 
@@ -319,7 +331,12 @@ TRANSITION_LIST("hex[1]")
 	NODE
 	{
 		REPEAT = 1;
-		LEVEL 0 FOR 1000.0;
+		NODE
+		{
+			REPEAT = 4;
+			LEVEL 0 FOR 200.0;
+			LEVEL 1 FOR 200.0;
+		}
 	}
 }
 
@@ -328,7 +345,12 @@ TRANSITION_LIST("hex[0]")
 	NODE
 	{
 		REPEAT = 1;
-		LEVEL 0 FOR 1000.0;
+		NODE
+		{
+			REPEAT = 8;
+			LEVEL 0 FOR 100.0;
+			LEVEL 1 FOR 100.0;
+		}
 	}
 }
 
@@ -337,7 +359,8 @@ TRANSITION_LIST("neg")
 	NODE
 	{
 		REPEAT = 1;
-		LEVEL 0 FOR 1000.0;
+		LEVEL 0 FOR 1400.0;
+		LEVEL 1 FOR 200.0;
 	}
 }
 
@@ -346,7 +369,8 @@ TRANSITION_LIST("seg[6]")
 	NODE
 	{
 		REPEAT = 1;
-		LEVEL X FOR 1000.0;
+		LEVEL X FOR 999.0;
+		LEVEL 0 FOR 601.0;
 	}
 }
 
@@ -355,7 +379,8 @@ TRANSITION_LIST("seg[5]")
 	NODE
 	{
 		REPEAT = 1;
-		LEVEL X FOR 1000.0;
+		LEVEL X FOR 999.0;
+		LEVEL 0 FOR 601.0;
 	}
 }
 
@@ -364,7 +389,8 @@ TRANSITION_LIST("seg[4]")
 	NODE
 	{
 		REPEAT = 1;
-		LEVEL X FOR 1000.0;
+		LEVEL X FOR 999.0;
+		LEVEL 0 FOR 601.0;
 	}
 }
 
@@ -373,7 +399,8 @@ TRANSITION_LIST("seg[3]")
 	NODE
 	{
 		REPEAT = 1;
-		LEVEL X FOR 1000.0;
+		LEVEL X FOR 999.0;
+		LEVEL 0 FOR 601.0;
 	}
 }
 
@@ -382,7 +409,8 @@ TRANSITION_LIST("seg[2]")
 	NODE
 	{
 		REPEAT = 1;
-		LEVEL X FOR 1000.0;
+		LEVEL X FOR 999.0;
+		LEVEL 0 FOR 601.0;
 	}
 }
 
@@ -391,7 +419,8 @@ TRANSITION_LIST("seg[1]")
 	NODE
 	{
 		REPEAT = 1;
-		LEVEL X FOR 1000.0;
+		LEVEL X FOR 999.0;
+		LEVEL 0 FOR 601.0;
 	}
 }
 
@@ -400,7 +429,8 @@ TRANSITION_LIST("seg[0]")
 	NODE
 	{
 		REPEAT = 1;
-		LEVEL X FOR 1000.0;
+		LEVEL X FOR 999.0;
+		LEVEL 0 FOR 601.0;
 	}
 }
 
@@ -409,7 +439,8 @@ TRANSITION_LIST("sign[6]")
 	NODE
 	{
 		REPEAT = 1;
-		LEVEL X FOR 1000.0;
+		LEVEL X FOR 999.0;
+		LEVEL 0 FOR 601.0;
 	}
 }
 
@@ -418,7 +449,8 @@ TRANSITION_LIST("sign[5]")
 	NODE
 	{
 		REPEAT = 1;
-		LEVEL X FOR 1000.0;
+		LEVEL X FOR 999.0;
+		LEVEL 0 FOR 601.0;
 	}
 }
 
@@ -427,7 +459,8 @@ TRANSITION_LIST("sign[4]")
 	NODE
 	{
 		REPEAT = 1;
-		LEVEL X FOR 1000.0;
+		LEVEL X FOR 999.0;
+		LEVEL 0 FOR 601.0;
 	}
 }
 
@@ -436,7 +469,8 @@ TRANSITION_LIST("sign[3]")
 	NODE
 	{
 		REPEAT = 1;
-		LEVEL X FOR 1000.0;
+		LEVEL X FOR 999.0;
+		LEVEL 0 FOR 601.0;
 	}
 }
 
@@ -445,7 +479,8 @@ TRANSITION_LIST("sign[2]")
 	NODE
 	{
 		REPEAT = 1;
-		LEVEL X FOR 1000.0;
+		LEVEL X FOR 999.0;
+		LEVEL 0 FOR 601.0;
 	}
 }
 
@@ -454,7 +489,8 @@ TRANSITION_LIST("sign[1]")
 	NODE
 	{
 		REPEAT = 1;
-		LEVEL X FOR 1000.0;
+		LEVEL X FOR 999.0;
+		LEVEL 0 FOR 601.0;
 	}
 }
 
@@ -463,7 +499,8 @@ TRANSITION_LIST("sign[0]")
 	NODE
 	{
 		REPEAT = 1;
-		LEVEL X FOR 1000.0;
+		LEVEL X FOR 999.0;
+		LEVEL 0 FOR 601.0;
 	}
 }
 

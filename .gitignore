@@ -15,3 +15,6 @@
 *.flock
 
 # Keep HDL sources, .qpf/.qsf project settings and .vwf waveforms tracked.
+elements/elements_description.txt
+elements/tb_sevenseghex.do
+elements/tb_sevenseghex.v
