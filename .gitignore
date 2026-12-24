@@ -18,3 +18,11 @@
 elements/elements_description.txt
 elements/tb_sevenseghex.do
 elements/tb_sevenseghex.v
+plugins/distortion16-schematic/client.js
+plugins/distortion16-schematic/cordis.patch.yml
+plugins/distortion16-schematic/icon.svg
+plugins/distortion16-schematic/index.js
+plugins/distortion16-schematic/locale/en.json
+plugins/distortion16-schematic/locale/zh.json
+plugins/distortion16-schematic/package.json
+plugins/distortion16-schematic/README.md

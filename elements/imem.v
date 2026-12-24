@@ -19,10 +19,10 @@ module imem (
 		
 		*/
 		
-			16'h0000: instr = 16'h0001; // addi x1, x0, 5
-			16'h0001: instr = 16'h0002; // addi x2, x0, 3
-			16'h0002: instr = 16'h0003; // add  x3, x1, x2
-			16'h0003: instr = 16'h0004; // sub  x4, x3, x2
+			16'h0000: instr = 16'h0A09; // addi x1, x0, 5
+			16'h0001: instr = 16'h0611; // addi x2, x0, 3
+			16'h0002: instr = 16'h0650; // add  x3, x1, x2
+			16'h0003: instr = 16'h88D0; // sub  x4, x3, x2
 			default:  instr = 16'h0000; // NOP: add x0, x0, x0
 		endcase
 	end
